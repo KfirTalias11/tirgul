@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>תרגול למבחנים</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="תרגול">
+<meta name="theme-color" content="#fafbf9">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--page:#fafbf9;--panel:#fff;--tint:#edf3ef;--muted:#53655e;--ink:#202e2b;--green:#12624e;--rule:#dce4df}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--page);color:var(--ink);font:17px/1.6 system-ui,"Arial Hebrew",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+#top{flex:none;background:var(--green);color:#fff;display:flex;justify-content:center;font-size:16px}
+#top a{min-height:44px;padding:0 22px;display:flex;align-items:center}
+#top a:focus-visible{outline-color:#fff}
+#top a[aria-current]{background:var(--page);color:var(--green);font-weight:700}
+iframe{flex:1;width:100%;border:0;background:var(--page)}
+#home{flex:1;display:flex;flex-direction:column}
+#home h1{margin:0;padding:clamp(28px,7vh,72px) 20px clamp(20px,4vh,40px);text-align:center;font-size:clamp(32px,5vw,46px);line-height:1.1}
+#pick{flex:1;display:grid;grid-template-columns:repeat(2,1fr)}
+#pick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 20px;text-align:center;background:var(--green);color:#fff}
+#pick a+a{background:var(--tint);color:var(--green)}
+#pick a+a:hover{background:#dfeae3}#pick a:first-child:hover{background:#0e5140}
+#pick a:last-child{background:var(--panel)}#pick a:last-child:hover{background:#f1f5f2}
+#pick a:first-child:focus-visible{outline-color:#fff}
+#pick svg{width:min(240px,60%);max-height:28vh}
+#pick b{font-size:clamp(28px,4vw,40px);line-height:1.1}
+@media(max-width:600px){#pick{grid-template-columns:1fr}#pick a{padding:22px 20px;gap:8px}#pick svg{max-height:12vh}#top a{padding:0 14px}}
+#off{padding:14px 20px calc(14px + env(safe-area-inset-bottom));text-align:center;min-height:56px}#off.ok{color:var(--green);font-weight:700}#off button{font:inherit;color:#fff;background:var(--green);border:0;border-radius:8px;min-height:44px;padding:6px 18px;margin-inline-start:12px}
+</style>
+</head>
+<body>
+<nav id="top" aria-label="קורסים" hidden><a href="#home">ראשי</a><a href="#hist">הסתברות</a><a href="#algo">אלגוריתמים 1</a></nav>
+<main id="home">
+<h1>מה מתרגלים היום?</h1>
+<div id="pick">
+<a href="#hist"><svg viewBox="0 0 240 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 115H220"/><g fill="currentColor" stroke="none"><rect x="32" y="97" width="20" height="16"/><rect x="58" y="70" width="20" height="43"/><rect x="84" y="36" width="20" height="77"/><rect x="110" y="16" width="20" height="97"/><rect x="136" y="36" width="20" height="77"/><rect x="162" y="70" width="20" height="43"/><rect x="188" y="97" width="20" height="16"/></g></svg><b>הסתברות</b><span>120 שאלות ממבחנים, וסיכום יומי</span></a>
+<a href="#algo"><svg viewBox="0 0 240 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M120 18L64 64M120 18L176 64M64 64L34 112M64 64L94 112M176 64L146 112M176 64L206 112"/><g fill="currentColor"><circle cx="120" cy="18" r="11"/><circle cx="64" cy="64" r="11"/><circle cx="176" cy="64" r="11"/></g><g fill="var(--panel)"><circle cx="34" cy="112" r="11"/><circle cx="94" cy="112" r="11"/><circle cx="146" cy="112" r="11"/><circle cx="206" cy="112" r="11"/></g></svg><b>אלגוריתמים 1</b><span>68 שאלות ממבחנים, עם ציורים בפתרון</span></a>
+</div>
+<div id="off" role="status">בודק אם הכול שמור במכשיר…</div>
+</main>
+<script>
+{
+// כל קורס הוא דף משלו. הוא נטען רק כשפותחים אותו, ונשאר פתוח כשעוברים ביניהם
+const names={hist:'הסתברות',algo:'אלגוריתמים 1'},frames={};
+const show=()=>{
+  const h=location.hash.slice(1),k=names[h]?h:'';
+  document.getElementById('home').hidden=!!k;
+  document.getElementById('top').hidden=!k;
+  document.querySelectorAll('#top a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(k&&!frames[k]){const f=frames[k]=document.createElement('iframe');f.title=names[k];f.src=k+'/index.html';document.body.append(f)}
+  for(const i in frames)frames[i].hidden=i!==k;
+};
+addEventListener('hashchange',show);show();
+}
+</script>
+<script>
+{
+// סטטוס השמירה במכשיר. סופרים מה באמת שמור, לא מניחים
+const N=354,V='tirgul-7027fb3c1fef',box=document.getElementById('off');
+const say=(t,ok,btn)=>{box.className=ok?'ok':'';box.textContent=t;if(btn){const b=document.createElement('button');b.textContent='לנסות שוב';b.onclick=()=>location.reload();box.append(b)}};
+const count=async()=>await caches.has(V)?(await(await caches.open(V)).keys()).length:0;
+(async()=>{
+  if(!('serviceWorker' in navigator)||!window.caches)return say('הדפדפן הזה לא יכול לשמור את האתר. יש לפתוח ב־Safari.');
+  navigator.storage?.persist?.().catch(()=>{});
+  if(await count()>=N)say('✓ הכול שמור במכשיר. אפשר ללמוד בלי אינטרנט',1);
+  let bad=0;
+  try{const r=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});if(await count()<N&&r.active&&!r.installing&&!r.waiting)r.active.postMessage('fill')}catch{bad=1}
+  let last=-1,still=0;
+  for(;;){
+    const n=await count();
+    if(n>=N)return say('✓ הכול שמור במכשיר. אפשר ללמוד בלי אינטרנט',1);
+    still=n===last?still+1:0;last=n;
+    if(bad||still>40)return say('ההורדה לא הושלמה ('+Math.floor(n/N*100)+'%). צריך אינטרנט.',0,1);
+    say('מוריד למכשיר… '+Math.floor(n/N*100)+'%. לא לסגור עדיין');
+    await new Promise(r=>setTimeout(r,500));
+  }
+})();
+}
+</script>
+</body>
+</html>
