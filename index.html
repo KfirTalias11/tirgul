@@ -65,7 +65,7 @@ addEventListener('hashchange',show);show();
 <script>
 {
 // סטטוס השמירה במכשיר. סופרים מה באמת שמור, לא מניחים
-const N=354,V='tirgul-485418572ae3',box=document.getElementById('off');
+const N=354,V='tirgul-c07cf48089b4',box=document.getElementById('off');
 const say=(t,ok,btn)=>{box.className=ok?'ok':'';box.textContent=t;if(btn){const b=document.createElement('button');b.textContent='לנסות שוב';b.onclick=()=>location.reload();box.append(b)}};
 const count=async()=>await caches.has(V)?(await(await caches.open(V)).keys()).length:0;
 (async()=>{
